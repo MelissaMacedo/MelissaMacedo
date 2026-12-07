@@ -2,11 +2,31 @@
 
 | Senioridade | Sprint | Dataset escolhido | Task ativa | Última aprovação |
 |---|---|---|---|---|
-| Estagiária | 1 — onboarding | Aguardando a escolha da Melissa | Nenhuma. A Task #01 não foi aberta. | Nenhuma |
+| Estagiária | 1 — exploração | Comex Stat | [Task #01 — exportações por destino](#task-01) · aguardando a primeira tentativa | Nenhuma |
 
 **Ponto de partida:** Python básico, SQL em desenvolvimento e primeiro contato com modelagem. O foco inicial é conseguir explicar, em português, que pergunta uma consulta responde e o que representa uma linha, antes de pensar na sintaxe.
 
-## Qual problema de negócio vamos acompanhar?
+<a id="task-01"></a>
+## Task #01 — Quanto o Brasil exportou para cada destino em janeiro de 2022?
+
+**Contexto:** a equipe de inteligência comercial quer comparar destinos pelo valor exportado, não pelo número de registros. O indicador é o **valor FOB em dólares americanos**: o valor da mercadoria no embarque, sem o frete internacional nem o seguro internacional. Considere todos os produtos e use apenas a tabela [NCM Exportação — Base dos Dados](https://basedosdados.org/dataset/74827951-3f2c-4f9f-b3d0-56e3aa7aeb39?table=527fdf2c-b079-4af2-b98c-31d7d99ed57d). Não é necessário traduzir códigos de países para nomes.
+
+**Tópico do [Data Engineer Roadmap](https://roadmap.sh/data-engineer):** *Learn SQL*, no bloco *Relational Databases*. Este é o primeiro exercício do item “Learn SQL — de uma tabela à resposta”; não encerra o item inteiro.
+
+### Guia de Estudos
+
+1. **Grão:** termine a frase “uma linha representa…”. Faça isso para a fonte e para o relatório desejado. Por que duas linhas do mesmo mês e país podem ser diferentes na fonte?
+2. **Filtro e agrupamento:** filtrar escolhe quais registros entram; agrupar define quais registros passam a compartilhar um resultado. Em [GoogleSQL: consultas](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax?hl=pt-br), procure `WHERE` e `GROUP BY`. Leia pensando nessas duas decisões, não na ordem de escrever as palavras.
+3. **Contagem ou soma?** Imagine três registros de doações de livros: em janeiro, a escola A recebeu lotes de 3 e 5 livros; em fevereiro, recebeu outro lote de 10. Para janeiro, a contagem dá **2 lotes**, mas a soma dá **8 livros**. O lote de fevereiro não entra em nenhum dos dois resultados. A unidade da pergunta indica qual operação faz sentido.
+4. **Do exemplo à fonte:** na aba de colunas da tabela, localize os campos de período, destino e valor. Compare a descrição do valor FOB com a do peso líquido: que unidade teria cada resposta?
+
+**Primeira tentativa (aqui no chat, sem SQL):** explique com suas palavras **quais linhas entram**, **o que uma linha do resultado representa** e **como calcular o número que vai nela**. Se não souber o nome de uma coluna, descreva o que procura.
+
+**Entrega para Code Review, depois das pistas:** envie sua própria consulta para `basedosdados.br_me_comex_stat.ncm_exportacao` e uma conferência simples com duas linhas fictícias do mesmo destino. Não é preciso criar uma conta nem executar uma consulta paga para receber revisão da lógica.
+
+**Critérios de aceite:** a consulta isola janeiro de 2022 (não todos os janeiros), retorna um total em US$ FOB por destino sem separar produtos, e a conferência manual explica por que o resultado não é uma contagem de linhas. O parecer de revisão deve verificar os três pontos. A abertura desta task não aprova a entrega nem altera a senioridade.
+
+## Opções consideradas no onboarding
 
 As opções abaixo usam tabelas reais do projeto público `basedosdados` no BigQuery. Os volumes são aproximações do número de **linhas da tabela inteira** informado no catálogo em 07/12/2026, não contagens de pessoas, transações ou votos. O primeiro recorte pode ser de 2022 nas três opções; não é necessário baixar o histórico nem depender da atualização mais recente.
 
@@ -40,7 +60,7 @@ As opções abaixo usam tabelas reais do projeto público `basedosdados` no BigQ
 
 **Guia de Estudos de onboarding — sem entrega agora.** O *grão* é o significado de uma linha. Conhecê-lo ajuda a decidir entre contar linhas e somar uma medida. Por exemplo: se uma biblioteca publica uma linha por **dia e filial** e essa linha informa **12 empréstimos**, contar a linha dá um registro; somar a medida dá 12 empréstimos. Para conhecer uma opção acima, leia a descrição e o dicionário de uma tabela na BD e procure três coisas: o que uma linha representa, qual coluna identifica o período e qual medida responde à pergunta de negócio. Não há query, instalação ou exercício a entregar no onboarding.
 
-1. **Escolha:** Melissa indica A, B ou C. Só então registrar o dataset e abrir a Task #01 com a pergunta de negócio, o tópico exato do roadmap e critérios de aceite.
+1. **Escolha registrada:** Melissa escolheu Comex Stat (A). A Task #01 acima contém a pergunta de negócio, o tópico do roadmap e os critérios de aceite.
 2. **Guia antes da implementação:** cada task começa com conceito, motivo, comparação com uma alternativa, exemplo mínimo análogo e roteiro de leitura. Em SQL, pensar primeiro em pergunta → grão → filtro → agrupamento → resultado esperado.
 3. **Execução pela mentorada:** Melissa escreve as queries, o código e a configuração. A mentoria oferece perguntas e pistas graduais, não a solução da task.
 4. **Code Review e aceite formal:** confrontar a entrega com cada critério; registrar evidências, correções e parecer. Se houver pendências, continuar na mesma task. Só marcar `[x]` e registrar aprovação quando houver aceite explícito. Só mudar de nível após validar todos os itens previstos nele.
@@ -136,7 +156,7 @@ Consultar este arquivo no início de cada conversa. Atualizar o estado após a e
 
 | Escolha e data | Pergunta de negócio e público | Link da BD e tabelas | Grão, período e recorte inicial | Limites de acesso, custo e privacidade |
 |---|---|---|---|---|
-| Pendente — decisão da Melissa | — | — | — | — |
+| Comex Stat (opção A) — 07/12/2026 | Onde se concentra o valor das exportações brasileiras? Equipe de inteligência comercial. | [Comex Stat](https://basedosdados.org/dataset/74827951-3f2c-4f9f-b3d0-56e3aa7aeb39); começar por `ncm_exportacao`, reservando `ncm_importacao` para comparações futuras. | Dados mensais detalhados por mercadoria e destino, entre outros atributos. Primeiro recorte: janeiro de 2022, Brasil, todos os produtos. | Período aberto no catálogo; trabalhar com os agregados publicados, sem dados pessoais. Conferir os bytes estimados no BigQuery antes de executar a consulta. |
 
 ### Registro de decisões arquiteturais (ADRs)
 
