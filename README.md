@@ -1,8 +1,8 @@
-# Melissa Macedo
+# Engenheira de dados/Salesforce analyst
 
-Engenheira de software. Construo programas e páginas, e anoto o que estudo num caderno para conseguir voltar depois.
+Engenheira de dados. Transformo dados em informações confiáveis.
 
-Java, PostgreSQL, HTML, CSS e JavaScript.
+Python, Apex, Spark, Airflow/Astro, Google Cloud Plataform, Google BigQuery.
 
 ## Projetos
 
@@ -11,7 +11,6 @@ Java, PostgreSQL, HTML, CSS e JavaScript.
 - [Card-NFT](https://github.com/MelissaMacedo/Card-NFT) — cartão NFT do Frontend Mentor, em HTML e CSS.
 - [Projeto-Frontend-Mentor](https://github.com/MelissaMacedo/Projeto-Frontend-Mentor) — Primeiro projeto de página para web.
 - [pagina-login](https://github.com/MelissaMacedo/pagina-login) — página de login.
-- [targetSistemas_questoes](https://github.com/MelissaMacedo/targetSistemas_questoes) — questões da Target Sistemas. O README do repositório tem só o título.
 
 ## Caderno
 
