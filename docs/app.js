@@ -50,13 +50,6 @@
         tecnologias: [],
         descricao: "Página de login.",
         url: "https://github.com/MelissaMacedo/pagina-login"
-      },
-      {
-        nome: "targetSistemas_questoes",
-        dominios: ["exercicios"],
-        tecnologias: [],
-        descricao: "Questões da Target Sistemas. O README do repositório tem só o título.",
-        url: "https://github.com/MelissaMacedo/targetSistemas_questoes"
       }
     ]
   };
@@ -65,7 +58,6 @@
     java: "Java",
     interfaces: "Interfaces",
     dados: "Dados",
-    exercicios: "Exercícios",
     caderno: "Caderno"
   };
 
@@ -94,8 +86,11 @@
     }
   }
 
-  function createSvg(pathMarkup, viewBox) {
+  function createSvg(pathMarkup, viewBox, size) {
+    var dim = String(size || 16);
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", dim);
+    svg.setAttribute("height", dim);
     svg.setAttribute("viewBox", viewBox || "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
@@ -111,7 +106,7 @@
     if (typeof fetch !== "function" || window.location.protocol === "file:") {
       return Promise.resolve(FALLBACK_CATALOG);
     }
-    return fetch("catalogo.json", { cache: "no-cache" })
+    return fetch("catalogo.json?v=3", { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("Falha ao carregar catálogo");
         return res.json();
@@ -311,7 +306,7 @@
       var mark = document.createElement("span");
       mark.className = "empty-mark";
       mark.setAttribute("aria-hidden", "true");
-      mark.appendChild(createSvg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'));
+      mark.appendChild(createSvg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', "0 0 24 24", 18));
 
       var body = document.createElement("div");
       body.className = "empty-body";
@@ -454,7 +449,7 @@
         var emptyBox = buildEmptyState(
           "Nenhum repositório neste recorte",
           state.domain === "caderno"
-            ? "O domínio Caderno reúne as notas sobre o método de anotação — veja a seção Notas acima ou limpe o filtro para ver os seis repositórios."
+            ? "O domínio Caderno reúne as notas sobre o método de anotação — veja a seção Notas acima ou limpe o filtro para ver os cinco repositórios."
             : "Não há repositório público combinando esse domínio e tecnologia.",
           "Ver todos os projetos"
         );

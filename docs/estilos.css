@@ -879,6 +879,13 @@ p {
   grid-column: 1 / -1;
   padding-top: 1.35rem;
   border-top: 1px solid var(--border);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.stack-group + .stack-group {
+  padding-top: 1.15rem;
+  border-top: 1px dashed var(--border);
 }
 
 .stack-header {
@@ -935,7 +942,21 @@ p {
     transform var(--dur-fast) var(--ease-out);
 }
 
-.tech-chip:hover {
+.tech-chip-static {
+  cursor: default;
+  border-color: var(--border);
+  background: var(--violet-50);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.tech-chip-static:hover {
+  border-color: var(--border);
+  color: var(--text);
+  transform: none;
+}
+
+.tech-chip:not(.tech-chip-static):hover {
   border-color: var(--accent);
   color: var(--accent-strong);
   transform: translateY(-1px);
@@ -958,26 +979,31 @@ p {
   background: var(--white) !important;
 }
 
+.dot-python { background: #3776ab; }
+.dot-apex { background: #00a1e0; }
+.dot-spark { background: #e25a1c; }
+.dot-airflow { background: #017cee; }
+.dot-gcp { background: #4285f4; }
+.dot-bigquery { background: #0d9488; }
 .dot-java { background: #d97706; }
 .dot-pg { background: #2563eb; }
 .dot-html { background: #ea580c; }
 .dot-css { background: #0284c7; }
 .dot-js { background: #ca8a04; }
 
-/* ── Five Domains Harmonic Grid ───────────────────────────────────────── */
+/* ── Four Domains Harmonic Grid ───────────────────────────────────────── */
 .domains-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
 }
 
 .domain-card {
-  grid-column: span 2;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 12.75rem;
+  min-height: 12rem;
   width: 100%;
   padding: 1.25rem;
   border: 1px solid var(--border);
@@ -992,13 +1018,6 @@ p {
     background-color var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out);
-}
-
-/* Second row: 2 balanced wider cards spanning 3 columns each (no awkward gaps) */
-.domain-card:nth-child(4),
-.domain-card:nth-child(5) {
-  grid-column: span 3;
-  min-height: 11.25rem;
 }
 
 .domain-card:hover {
@@ -1822,15 +1841,8 @@ code {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .domain-card,
-  .domain-card:nth-child(4) {
-    grid-column: auto;
+  .domain-card {
     min-height: 11.5rem;
-  }
-
-  .domain-card:nth-child(5) {
-    grid-column: 1 / -1;
-    min-height: auto;
   }
 
   .note-layout {
@@ -1878,10 +1890,6 @@ code {
   .projects-grid,
   .domains-grid {
     grid-template-columns: 1fr;
-  }
-
-  .domain-card:nth-child(5) {
-    grid-column: auto;
   }
 
   .facts-list > div {

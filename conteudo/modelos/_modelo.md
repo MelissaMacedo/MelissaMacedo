@@ -1,7 +1,7 @@
 ---
 title: Título da nota
 slug: titulo-da-nota
-domain: java | interfaces | dados | exercicios | caderno
+domain: java | interfaces | dados | caderno
 type: article | decision | experiment | runbook
 date: AAAA-MM-DD
 status: draft
