@@ -14,7 +14,7 @@ Os repositórios públicos guardam o programa ou a página pronta. O que eu prec
 
 ## Objetivo e restrições
 
-Toda nota publicada declara um domínio e um tipo. Os domínios são `java`, `interfaces`, `dados`, `exercicios` e `caderno`. Os tipos são `article`, `decision`, `experiment` e `runbook`. Esta aqui é `caderno` / `article`. Não publico estudo de um assunto que eu ainda não escrevi.
+Toda nota publicada declara um domínio e um tipo. Os domínios são `java`, `interfaces`, `dados` e `caderno`. Os tipos são `article`, `decision`, `experiment` e `runbook`. Esta aqui é `caderno` / `article`. Não publico estudo de um assunto que eu ainda não escrevi.
 
 ## Arquitetura e decisões
 
@@ -22,12 +22,12 @@ O texto-fonte mora em `conteudo/`, nas pastas `posts/`, `projects/` e `documents
 
 ## Implementação e evidências
 
-A ordem é: Contexto e problema, Objetivo e restrições, Arquitetura e decisões, Implementação e evidências, Operação e riscos, Resultado e próximos passos. Hoje o acervo tem esta nota e seis cartões, um para cada repositório público. `documents/` não tem arquivo.
+A ordem é: Contexto e problema, Objetivo e restrições, Arquitetura e decisões, Implementação e evidências, Operação e riscos, Resultado e próximos passos. Hoje o acervo tem esta nota e cinco cartões, um para cada repositório público. `documents/` não tem arquivo.
 
 ## Operação e riscos
 
-O risco é tratar o formato como se fosse conteúdo: inventar uma nota de Java, de interface ou de exercício que eu não escrevi. Outro risco é copiar a apresentação de outro caderno junto com a biografia de outra pessoa. Repositório sem código publicado não ganha cartão.
+O risco é tratar o formato como se fosse conteúdo: inventar uma nota de Java, de interface ou de dados que eu não escrevi. Outro risco é copiar a apresentação de outro caderno junto com a biografia de outra pessoa. Repositório sem código publicado não ganha cartão.
 
 ## Resultado e próximos passos
 
-O caderno abre com esta nota, os seis projetos e a seção de documentos vazia. A próxima nota só entra com um texto meu, num domínio real, com as mesmas seis seções.
+O caderno abre com esta nota, os cinco projetos e a seção de documentos vazia. A próxima nota só entra com um texto meu, num domínio real, com as mesmas seis seções.

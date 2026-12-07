@@ -68,15 +68,6 @@
       "tecnologias": [],
       "descricao": "Página de login.",
       "url": "https://github.com/MelissaMacedo/pagina-login"
-    },
-    {
-      "nome": "targetSistemas_questoes",
-      "dominios": [
-        "exercicios"
-      ],
-      "tecnologias": [],
-      "descricao": "Questões da Target Sistemas. O README do repositório tem só o título.",
-      "url": "https://github.com/MelissaMacedo/targetSistemas_questoes"
     }
   ]
 }
