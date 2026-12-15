@@ -7,6 +7,7 @@ const path = require("path");
 const raiz = path.resolve(__dirname, "..");
 const pastaPosts = path.join(raiz, "conteudo", "posts");
 const arquivoProjetos = path.join(raiz, "conteudo", "projects", "projetos.json");
+const arquivoArtigos = path.join(raiz, "conteudo", "articles", "artigos.json");
 const pastaSite = path.join(raiz, "docs");
 const base = (process.env.SITE_URL || "https://melissamacedo.github.io/MelissaMacedo/").replace(/\/?$/, "/");
 
@@ -78,6 +79,19 @@ if (fs.existsSync(arquivoProjetos)) {
   }
 }
 
+let artigos = [];
+if (fs.existsSync(arquivoArtigos)) {
+  artigos = JSON.parse(fs.readFileSync(arquivoArtigos, "utf8"));
+  if (!Array.isArray(artigos)) erros.push(`${path.relative(raiz, arquivoArtigos)}: o arquivo deve ser uma lista`);
+  else {
+    for (const a of artigos) {
+      if (!a.titulo || !a.url) erros.push(`${path.relative(raiz, arquivoArtigos)}: artigo sem titulo ou url`);
+      if (a.url && !/^https?:\/\//.test(a.url)) erros.push(`artigo ${a.titulo || "?"}: url deve ser http ou https`);
+      if (a.formato && !["pdf"].includes(a.formato)) erros.push(`artigo ${a.titulo || "?"}: formato inválido "${a.formato}"`);
+    }
+  }
+}
+
 if (erros.length) {
   console.error("Catálogo não gerado. Problemas encontrados:");
   for (const e of erros) console.error(` - ${e}`);
@@ -86,7 +100,7 @@ if (erros.length) {
 
 notas.sort((a, b) => b.date.localeCompare(a.date));
 
-const catalogo = { gerado_de: "conteudo/", notas, projetos };
+const catalogo = { gerado_de: "conteudo/", notas, projetos, artigos };
 fs.writeFileSync(path.join(pastaSite, "catalogo.json"), JSON.stringify(catalogo, null, 2) + "\n");
 
 const itens = notas
@@ -123,4 +137,4 @@ ${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join("\n")}
 `
 );
 
-console.log(`Catálogo gerado: ${notas.length} nota(s) publicada(s), ${projetos.length} projeto(s).`);
+console.log(`Catálogo gerado: ${notas.length} nota(s) publicada(s), ${projetos.length} projeto(s), ${artigos.length} artigo(s).`);

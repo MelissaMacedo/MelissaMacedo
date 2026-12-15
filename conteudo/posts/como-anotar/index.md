@@ -18,11 +18,11 @@ Toda nota publicada declara um domínio e um tipo. Os domínios são `java`, `in
 
 ## Arquitetura e decisões
 
-O texto-fonte mora em `conteudo/`, nas pastas `posts/`, `projects/` e `documents/`. O site estático é o que sai em `docs/`. Uma nota só entra no site quando está publicada e quando as seis seções aparecem nesta ordem, sem pular e sem trocar.
+O texto-fonte mora em `conteudo/`, nas pastas `posts/`, `projects/`, `articles/` e `documents/`. O site estático é o que sai em `docs/`. Uma nota só entra no site quando está publicada e quando as seis seções aparecem nesta ordem, sem pular e sem trocar. Um artigo lido entra na lista com título e link; o PDF fica no site de origem.
 
 ## Implementação e evidências
 
-A ordem é: Contexto e problema, Objetivo e restrições, Arquitetura e decisões, Implementação e evidências, Operação e riscos, Resultado e próximos passos. Hoje o acervo tem esta nota e cinco cartões, um para cada repositório público. `documents/` não tem arquivo.
+A ordem é: Contexto e problema, Objetivo e restrições, Arquitetura e decisões, Implementação e evidências, Operação e riscos, Resultado e próximos passos. Hoje o acervo tem esta nota, cinco cartões de repositório e a lista de artigos lidos, que começa pelo PDF de pensamento computacional. `documents/` não tem arquivo.
 
 ## Operação e riscos
 
@@ -30,4 +30,4 @@ O risco é tratar o formato como se fosse conteúdo: inventar uma nota de Java, 
 
 ## Resultado e próximos passos
 
-O caderno abre com esta nota, os cinco projetos e a seção de documentos vazia. A próxima nota só entra com um texto meu, num domínio real, com as mesmas seis seções.
+O caderno abre com esta nota, os cinco projetos, a seção de artigos lidos e a seção de documentos vazia. A próxima nota só entra com um texto meu, num domínio real, com as mesmas seis seções.
