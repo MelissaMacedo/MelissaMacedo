@@ -51,6 +51,16 @@
         descricao: "Página de login.",
         url: "https://github.com/MelissaMacedo/pagina-login"
       }
+    ],
+    artigos: [
+      {
+        titulo: "Pensamento computacional",
+        autores: ["Jeannette M. Wing"],
+        ano: "2006",
+        formato: "pdf",
+        resumo: "Tradução para o português do ensaio que trata o pensamento computacional como uma habilidade fundamental, para além de quem programa.",
+        url: "https://www.cs.columbia.edu/~wing/ct-portuguese.pdf"
+      }
     ]
   };
 
@@ -106,7 +116,7 @@
     if (typeof fetch !== "function" || window.location.protocol === "file:") {
       return Promise.resolve(FALLBACK_CATALOG);
     }
-    return fetch("catalogo.json?v=3", { cache: "no-cache" })
+    return fetch("catalogo.json?v=4", { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("Falha ao carregar catálogo");
         return res.json();
@@ -115,6 +125,7 @@
         if (!data || !Array.isArray(data.notas) || !Array.isArray(data.projetos)) {
           return FALLBACK_CATALOG;
         }
+        if (!Array.isArray(data.artigos)) data.artigos = [];
         return data;
       })
       .catch(function () {
@@ -170,7 +181,7 @@
     var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav-section]"));
     if (!navLinks.length || typeof IntersectionObserver !== "function") return;
 
-    var sections = ["assuntos", "notas", "projetos", "documentos"]
+    var sections = ["assuntos", "notas", "projetos", "artigos", "documentos"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -201,10 +212,12 @@
   function initHomeCatalog() {
     var notesListEl = document.querySelector("[data-notes-list]");
     var projectsListEl = document.querySelector("[data-projects-list]");
-    if (!notesListEl || !projectsListEl) return;
+    var articlesListEl = document.querySelector("[data-articles-list]");
+    if (!notesListEl || !projectsListEl || !articlesListEl) return;
 
     var notesStatusEl = document.querySelector("[data-notes-status]");
     var projectsStatusEl = document.querySelector("[data-projects-status]");
+    var articlesStatusEl = document.querySelector("[data-articles-status]");
     var searchInput = document.querySelector("[data-notes-search]");
     var searchClearBtn = document.querySelector("[data-search-clear]");
     var domainTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-domain-trigger]"));
@@ -501,10 +514,78 @@
       });
     }
 
+    function renderArticles() {
+      var lista = Array.isArray(catalog.artigos) ? catalog.artigos : [];
+      articlesListEl.textContent = "";
+
+      if (articlesStatusEl) {
+        articlesStatusEl.textContent = "";
+        var statusSpan = document.createElement("span");
+        var label = lista.length === 1 ? "1 artigo" : lista.length + " artigos";
+        statusSpan.appendChild(document.createTextNode("Exibindo "));
+        var strong = document.createElement("strong");
+        strong.textContent = label;
+        statusSpan.appendChild(strong);
+        statusSpan.appendChild(document.createTextNode("."));
+        articlesStatusEl.appendChild(statusSpan);
+      }
+
+      if (!lista.length) {
+        articlesListEl.appendChild(buildEmptyState(
+          "Nenhum artigo na lista ainda",
+          "Os PDFs entram em conteudo/articles/artigos.json com título e link. O arquivo continua no site de origem.",
+          "Limpar filtro"
+        ));
+        return;
+      }
+
+      lista.forEach(function (artigo) {
+        var card = document.createElement("article");
+        card.className = "project-card";
+
+        var tags = document.createElement("div");
+        tags.className = "project-tags";
+
+        var formato = document.createElement("span");
+        formato.className = "tag tag-type";
+        formato.textContent = String(artigo.formato || "pdf").toUpperCase();
+        tags.appendChild(formato);
+
+        if (artigo.ano) {
+          var ano = document.createElement("span");
+          ano.className = "tag tag-domain";
+          ano.textContent = String(artigo.ano);
+          tags.appendChild(ano);
+        }
+
+        var h3 = document.createElement("h3");
+        h3.textContent = artigo.titulo || "Artigo";
+
+        var p = document.createElement("p");
+        var autores = Array.isArray(artigo.autores) ? artigo.autores.filter(Boolean).join(", ") : "";
+        p.textContent = autores ? autores + ". " + (artigo.resumo || "") : (artigo.resumo || "");
+
+        var link = document.createElement("a");
+        link.className = "project-link";
+        link.href = artigo.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.appendChild(document.createTextNode("Abrir PDF "));
+        link.appendChild(createSvg('<path d="M7 17 17 7"/><path d="M7 7h10v10"/>'));
+
+        card.appendChild(tags);
+        card.appendChild(h3);
+        card.appendChild(p);
+        card.appendChild(link);
+        articlesListEl.appendChild(card);
+      });
+    }
+
     function renderAll() {
       updatePressedStates();
       renderNotes();
       renderProjects();
+      renderArticles();
       syncUrlState();
     }
 

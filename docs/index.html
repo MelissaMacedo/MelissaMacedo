@@ -11,7 +11,7 @@
   <link rel="preload" href="fontes/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <link rel="stylesheet" href="estilos.css?v=4">
   <link rel="alternate" type="application/rss+xml" title="Caderno · Melissa Macedo" href="feed.xml">
 </head>
 <body class="page-blog" id="topo">
@@ -28,6 +28,7 @@
         <a href="#assuntos" data-nav-section="assuntos">Assuntos</a>
         <a href="#notas" data-nav-section="notas">Notas</a>
         <a href="#projetos" data-nav-section="projetos">Projetos</a>
+        <a href="#artigos" data-nav-section="artigos">Artigos</a>
         <a href="#documentos" data-nav-section="documentos">Documentos</a>
         <a href="https://github.com/MelissaMacedo" target="_blank" rel="noopener noreferrer">
           Perfil
@@ -46,6 +47,7 @@
         <a href="#assuntos" data-nav-section="assuntos">Assuntos</a>
         <a href="#notas" data-nav-section="notas">Notas</a>
         <a href="#projetos" data-nav-section="projetos">Projetos</a>
+        <a href="#artigos" data-nav-section="artigos">Artigos</a>
         <a href="#documentos" data-nav-section="documentos">Documentos</a>
         <a href="https://github.com/MelissaMacedo" target="_blank" rel="noopener noreferrer">
           Perfil no GitHub
@@ -79,7 +81,7 @@
         <div class="map-core">
           <span class="map-core-mark" aria-hidden="true">C</span>
           <strong>Caderno</strong>
-          <small>Notas · Projetos · Documentos</small>
+          <small>Notas · Projetos · Artigos</small>
         </div>
 
         <div class="map-nodes" role="group" aria-label="Filtrar por assunto">
@@ -409,6 +411,35 @@
       </div>
     </section>
 
+    <section class="wrap section-bordered" id="artigos" aria-labelledby="artigos-titulo">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <p class="kicker">Leitura</p>
+          <h2 id="artigos-titulo">Artigos lidos</h2>
+          <p class="section-copy">PDFs que entram na lista de leitura. O arquivo continua no site de origem; o caderno guarda o título, a autoria e o link.</p>
+        </div>
+      </div>
+
+      <div class="filter-status" aria-live="polite" data-articles-status>
+        <span>Exibindo <strong>1 artigo</strong>.</span>
+      </div>
+
+      <div class="projects-grid" data-articles-list>
+        <article class="project-card">
+          <div class="project-tags">
+            <span class="tag tag-type">PDF</span>
+            <span class="tag tag-domain">2006</span>
+          </div>
+          <h3>Pensamento computacional</h3>
+          <p>Jeannette M. Wing. Tradução para o português do ensaio que trata o pensamento computacional como uma habilidade fundamental, para além de quem programa.</p>
+          <a class="project-link" href="https://www.cs.columbia.edu/~wing/ct-portuguese.pdf" target="_blank" rel="noopener noreferrer">
+            Abrir PDF
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap section-bordered" id="documentos" aria-labelledby="documentos-titulo">
       <p class="kicker">Documentos</p>
       <div class="empty-state">
@@ -443,6 +474,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

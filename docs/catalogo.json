@@ -69,5 +69,17 @@
       "descricao": "Página de login.",
       "url": "https://github.com/MelissaMacedo/pagina-login"
     }
+  ],
+  "artigos": [
+    {
+      "titulo": "Pensamento computacional",
+      "autores": [
+        "Jeannette M. Wing"
+      ],
+      "ano": "2006",
+      "formato": "pdf",
+      "resumo": "Tradução para o português do ensaio que trata o pensamento computacional como uma habilidade fundamental, para além de quem programa.",
+      "url": "https://www.cs.columbia.edu/~wing/ct-portuguese.pdf"
+    }
   ]
 }
